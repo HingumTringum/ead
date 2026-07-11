@@ -1,0 +1,58 @@
+{
+ "scaling": {
+  "beta": 0.4949986804313278,
+  "curve": [
+   [
+    108,
+    0.20535242557525635
+   ],
+   [
+    310,
+    0.12432456016540527
+   ],
+   [
+    1002,
+    0.10681736469268799
+   ],
+   [
+    3538,
+    0.12015581130981445
+   ]
+  ],
+  "verdicts": [
+   "below threshold (worse than table)",
+   "below threshold (worse than table)",
+   "below threshold (worse than table)",
+   "below threshold (worse than table)"
+  ]
+ },
+ "type": {
+  "beta": 0.49766048265907015,
+  "floor": 0.000543105378730251,
+  "curve": [
+   [
+    108,
+    0.092555
+   ],
+   [
+    310,
+    0.06209
+   ],
+   [
+    1002,
+    0.053085
+   ],
+   [
+    3538,
+    0.060503
+   ]
+  ],
+  "m_star": [
+   1.1044331905757367,
+   2.2617483034852883,
+   2.715987040715193,
+   2.3368080154526054
+  ],
+  "verdict": "WINDOW-ADDRESSED. Largest model violates at 6.1e-02/token, i.e. it resolves only ~2.3 of its 16 context tokens; even fully resolved, the floor is 5.4e-04/token and no parameter count reaches zero. Scaling cannot remove this failure mode: buy context (moves the floor) or carried state / scratchpad (removes it)."
+ }
+}
