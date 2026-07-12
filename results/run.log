@@ -1,0 +1,5 @@
+=== pipeline start 2026-07-12 06:42:25 pid 68322
+--- [1/5] 14B download 06:42:25
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14B download complete
+--- battery huihui 06:48:43

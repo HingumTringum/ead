@@ -34,6 +34,9 @@ def main(argv=None):
                     help="re-run only these sections (single_step composition "
                          "effective_depth rollout) and merge into existing "
                          "results files")
+    ap.add_argument("--tier", choices=["small", "medium", "large"], default=None,
+                    help="override the budget tier for the selected models "
+                         "(e.g. a large model whose name hides its size)")
     args = ap.parse_args(argv)
 
     specs = discover_models()
@@ -49,6 +52,10 @@ def main(argv=None):
     if not tasks:
         print("No tasks matched the --tasks filter.")
         return 1
+
+    if args.tier:
+        import dataclasses
+        specs = [dataclasses.replace(s, tier=args.tier) for s in specs]
 
     for spec in specs:                 # one model in memory at a time
         print(f"=== {spec.name} ({spec.backend_type}, params={spec.params_b}, "
