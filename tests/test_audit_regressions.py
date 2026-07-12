@@ -58,3 +58,35 @@ def test_run_model_only_merges_into_existing_results(tmp_path):
         d = json.load(f)
     assert d["single_step"]["parity"]["accuracy"] == 0.5      # preserved
     assert d["rollout"]["parity"]["violation_rate"] == 0.1    # replaced
+
+
+def test_lenient_scoring_credits_prose_reasoners():
+    # The 0.8B reasoning distill answers in plain prose (no think tags) and
+    # never emits a format-compliant line; strict accuracy measures format
+    # compliance, lenient measures the update rule.
+    from ead.diagnostics.function_battery import _lenient_correct
+    par = Item("p", "even", ["even", "odd"], {})
+    prose = ("Let me analyze. The run is odd, reading 1 flips it, "
+             "so the answer is even")
+    assert _lenient_correct(prose, par) is True
+    assert _lenient_correct("clearly it ends up odd", par) is False
+    assert _lenient_correct("no answer words here", par) is None
+    kv = Item("p", "6", None, {})
+    assert _lenient_correct("b=5 then 2 then 6. Final value: 6", kv) is True
+    assert _lenient_correct("the value is 9", kv) is False
+    dyck = Item("p", "[ [", None, {})
+    assert _lenient_correct("anything", dyck) is None  # not scorable leniently
+    # 'even' inside a longer word must not match
+    assert _lenient_correct("we are evening things out", par) is None
+
+
+def test_rollout_drops_prefix_echo():
+    from ead.diagnostics.rollout import RolloutDiagnostic
+    prefix = "0011110011110011111100011"
+    prompt = f"Rule text.\nHere is a valid prefix:\n{prefix}\nContinue."
+    echoed = f"Here is the continuation:\n`{prefix}`\nand then 0011"
+    text, dropped = RolloutDiagnostic._drop_prefix_echo(echoed, prompt)
+    assert dropped and prefix not in text and "0011" in text
+    # short alphabet-ish lines in the prompt must not trigger dropping
+    text2, dropped2 = RolloutDiagnostic._drop_prefix_echo("0011", "Rule.\n0011\nGo.")
+    assert not dropped2 and text2 == "0011"

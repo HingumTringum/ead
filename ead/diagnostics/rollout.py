@@ -84,6 +84,19 @@ class RolloutDiagnostic:
                 lo = mid + 1
         return task.verify(text[:lo - 1], state)[1]
 
+    @staticmethod
+    def _drop_prefix_echo(text, prompt):
+        """Remove verbatim repeats of the prompt's given prefix from the
+        generation. Models that restate the prefix before (or instead of)
+        continuing would otherwise have the echo scored as their own output —
+        from the wrong state, since verification resumes at the prefix's end."""
+        prefix = max((l.strip() for l in prompt.splitlines()
+                      if l.strip() and set(l.strip()) <= set("01()[]")),
+                     key=len, default=None)
+        if prefix and len(prefix) >= 16:
+            return text.replace(prefix, ""), prefix in text
+        return text, False
+
     def score(self, backend, items):
         """Generate each sample, verify from the prompt's end state, and
         aggregate. Non-compliant samples are excluded from the rate."""
@@ -92,6 +105,7 @@ class RolloutDiagnostic:
             text = backend.generate(it.prompt, max_tokens=self.max_tokens,
                                     temperature=self.temperature,
                                     seed=it.seed)
+            text, echoed = self._drop_prefix_echo(text, it.prompt)
             violations, chars, _ = it.task.verify(text, it.state)
             compliant = chars >= self.min_chars
             clean = None
@@ -100,7 +114,7 @@ class RolloutDiagnostic:
                          else self._clean_prefix(it.task, text, it.state))
             samples.append({"seed": it.seed, "compliant": compliant,
                             "chars": chars, "violations": violations,
-                            "clean_prefix": clean,
+                            "clean_prefix": clean, "echo_dropped": echoed,
                             "generation": text[:self.raw_chars]})
         good = [s for s in samples if s["compliant"]]
         chars = sum(s["chars"] for s in good)

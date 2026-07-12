@@ -1,0 +1,47 @@
+{
+ "model": "huihui_ai/qwen3.5-abliterated:latest",
+ "backend": "ollama",
+ "params_b": null,
+ "tier": "medium",
+ "config": {
+  "single_step_n": 60,
+  "composition_k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "composition_n": 30,
+  "depth": true,
+  "depth_samples": 4,
+  "copy_depths": [
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "rule_depths": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "rollout_samples": 3,
+  "rollout_max_tokens": 600
+ },
+ "started": 1783852611.5080042,
+ "single_step": {},
+ "composition": {},
+ "effective_depth": {},
+ "rollout": {},
+ "errors": {}
+}

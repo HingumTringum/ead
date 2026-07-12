@@ -21,6 +21,7 @@ item lists candidates, logit-argmax accuracy is recorded alongside
 import hashlib
 import math
 import random
+import re
 
 import numpy as np
 
@@ -80,9 +81,33 @@ def fit_per_step_fidelity(ks, accs, chance, eps=0.02):
     return f, math.log(0.5) / math.log(f)
 
 
-def _generation_records(backend, items, extra_keys=(), max_tokens=GEN_MAX_TOKENS):
+def _lenient_correct(text, item):
+    """Format-forgiving score: did the answer appear as the LAST plausible
+    mention anywhere in the output? Models that reason in plain prose (no
+    think tags) exhaust the token budget without a format-compliant final
+    line; strict accuracy then measures format compliance, not the update
+    rule. This secondary score separates the two. Candidate items: last
+    whole-word candidate mention wins; integer answers: last integer in the
+    text; otherwise fall back to None (not scorable leniently)."""
+    low = text.lower()
+    if item.candidates:
+        best = None
+        for c in item.candidates:
+            for m in re.finditer(rf"\b{re.escape(c.lower())}\b", low):
+                if best is None or m.start() > best[0]:
+                    best = (m.start(), c)
+        return None if best is None else bool(best[1] == item.answer)
+    if re.fullmatch(r"\d+", item.answer):
+        nums = re.findall(r"\d+", low)
+        return bool(nums and nums[-1] == item.answer)
+    return None
+
+
+def _generation_records(backend, items, extra_keys=(), max_tokens=GEN_MAX_TOKENS,
+                        raw_chars=400):
     """Score items by generation at temperature 0: exact match after
-    normalization. Returns item-level audit records."""
+    normalization (primary), plus the format-forgiving score and the raw
+    output head, so audits and rescoring never need a re-run."""
     records = []
     for it in items:
         text = backend.generate(it.prompt, max_tokens=max_tokens,
@@ -91,11 +116,20 @@ def _generation_records(backend, items, extra_keys=(), max_tokens=GEN_MAX_TOKENS
         if it.meta.get("strip_spaces"):     # formatting must not cost points
             got, want = got.replace(" ", ""), want.replace(" ", "")
         rec = {"prompt_hash": _prompt_hash(it.prompt),
-               "correct": bool(got == want)}
+               "correct": bool(got == want),
+               "lenient_correct": _lenient_correct(text, it),
+               "raw": text[:raw_chars]}
         for key in extra_keys:
             rec[key] = it.meta.get(key)
         records.append(rec)
     return records
+
+
+def _lenient_accuracy(records):
+    """Accuracy over records that are leniently scorable; None if none are."""
+    scored = [r["lenient_correct"] for r in records
+              if r.get("lenient_correct") is not None]
+    return (sum(scored) / len(scored)) if scored else None
 
 
 def _group_accuracy(records, key):
@@ -152,6 +186,7 @@ class SingleStepDiagnostic:
                 logit_n += 1
         n = len(records)
         return {"accuracy": (sum(r["correct"] for r in records) / n) if n else 0.0,
+                "lenient_accuracy": _lenient_accuracy(records),
                 "logit_accuracy": (logit_hits / logit_n) if logit_n else None,
                 "n": n,
                 "by_difficulty": _group_accuracy(records, "difficulty"),
@@ -207,6 +242,7 @@ class CompositionDiagnostic:
         accs = [by_k[k]["accuracy"] for k in ks]
         f, k_half = fit_per_step_fidelity(ks, accs, chance)
         return {"k": ks, "accuracy": accs, "fidelity": f, "k_half": k_half,
+                "lenient_accuracy": _lenient_accuracy(records),
                 "chance": chance, "n": len(records), "items": records}
 
     def run(self, backend, task, n=30, seed=0) -> dict:
