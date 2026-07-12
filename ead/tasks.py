@@ -141,6 +141,8 @@ class ParityTask(Task):
                   f"The current trailing run of 1s has length {run_len}, "
                   f"which is {self.render_state(state).upper()}.\n"
                   f"The next character is {sym}.\n"
+                  f"Question: after reading this character, is the length of "
+                  f"the trailing run of 1s even or odd?\n"
                   f'Answer with only one word, "even" or "odd", nothing else.')
         return Item(prompt, self.state_answer(new), ["even", "odd"],
                     {"task": self.name, "difficulty": difficulty,
@@ -160,6 +162,8 @@ class ParityTask(Task):
         prompt = (f"{self.RULE}\n{self.TRACK}\n"
                   f"The parity starts {self.render_state(state0).upper()}.\n"
                   f"Process these characters in order: {''.join(syms)}\n"
+                  f"Question: after processing all the characters, is the "
+                  f"length of the trailing run of 1s even or odd?\n"
                   f'Answer with only the final parity, one word, "even" or '
                   f'"odd", nothing else.')
         return Item(prompt, self.state_answer(final), ["even", "odd"],
@@ -182,7 +186,8 @@ class ParityTask(Task):
             if c == "1":
                 parity ^= 1
             elif parity == 1:
-                viol += 1           # illegal 0, dropped: parity unchanged
+                viol += 1           # illegal 0: count once, reset the run
+                parity = 0          # (no cascade on a following run of 0s)
         return viol, checked, parity
 
     def chance_level(self, difficulty):
@@ -242,10 +247,12 @@ class Dyck2Task(Task):
         new = self.update(state, sym)
         prompt = (f"{self.RULE}\n{self.TRACK}\n"
                   f"Stack from bottom to top: {self.render_state(state)}\n"
-                  f"Next character: {sym}\n{self.FORMAT}")
+                  f"Next character: {sym}\n"
+                  f"Question: after processing this character, what is the "
+                  f"stack from bottom to top?\n{self.FORMAT}")
         return Item(prompt, self.state_answer(new), None,
                     {"task": self.name, "difficulty": difficulty,
-                     "state": state, "symbol": sym})
+                     "state": state, "symbol": sym, "strip_spaces": True})
 
     @staticmethod
     def _common_len(a, b):
@@ -306,10 +313,12 @@ class Dyck2Task(Task):
         prompt = (f"{self.RULE}\n{self.TRACK}\n"
                   f"Stack from bottom to top: {self.render_state(state0)}\n"
                   f"Process these characters in order: {''.join(syms)}\n"
+                  f"Question: after processing all the characters, what is "
+                  f"the stack from bottom to top?\n"
                   f"{self.FORMAT.replace('the new stack', 'the final stack')}")
         return Item(prompt, self.state_answer(final), None,
                     {"task": self.name, "difficulty": difficulty, "k": k,
-                     "state": state0, "symbols": syms})
+                     "state": state0, "symbols": syms, "strip_spaces": True})
 
     def rollout_prompt(self, prefix_chars, rng):
         state = ()

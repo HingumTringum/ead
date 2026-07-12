@@ -190,12 +190,16 @@ def default_jobs(tasks, budget):
     return jobs
 
 def run_model(spec, tasks, out_dir="results", smoke=False,
-              backend_factory=None, jobs=None, progress=print):
+              backend_factory=None, jobs=None, progress=print, only=None):
     """Run the full battery for one model and write results/<safe_name>.json.
 
     Each diagnostic is isolated: an exception is recorded under errors and the
     run continues. The file is rewritten atomically after every diagnostic, and
     the backend is closed (memory freed) even on failure. Returns the result dict.
+
+    only: iterable of section names ("single_step", "composition",
+    "effective_depth", "rollout") — re-run just those sections and merge into
+    the model's existing results file, preserving the other sections.
     """
     budget = budget_for(spec.tier, smoke)
     result = {"model": spec.name, "backend": spec.backend_type,
@@ -205,6 +209,16 @@ def run_model(spec, tasks, out_dir="results", smoke=False,
               "rollout": {}, "errors": {}}
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, safe_name(spec.name) + ".json")
+    if only:
+        only = set(only)
+        if os.path.exists(path):        # merge: seed every section from the
+            with open(path, encoding="utf-8") as f:  # existing file; re-run
+                prev = json.load(f)                   # jobs overwrite their
+            for sec in ("single_step", "composition", "effective_depth",
+                        "rollout"):                   # own (section, task) keys
+                result[sec] = prev.get(sec, {})
+            result["errors"] = {k: v for k, v in prev.get("errors", {}).items()
+                                if k.split("/")[0] not in only}
     write_json_atomic(result, path)
     try:
         backend = (backend_factory or build_backend)(spec)
@@ -215,8 +229,10 @@ def run_model(spec, tasks, out_dir="results", smoke=False,
         write_json_atomic(result, path)
         raise
     try:
-        for section, key, fn in (jobs if jobs is not None
-                                 else default_jobs(tasks, budget)):
+        all_jobs = jobs if jobs is not None else default_jobs(tasks, budget)
+        if only:
+            all_jobs = [j for j in all_jobs if j[0] in only]
+        for section, key, fn in all_jobs:
             try:
                 res = fn(backend)
                 if key == "*":

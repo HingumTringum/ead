@@ -1,0 +1,5008 @@
+{
+ "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "backend": "mlx",
+ "params_b": 7.0,
+ "tier": "medium",
+ "config": {
+  "single_step_n": 60,
+  "composition_k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "composition_n": 30,
+  "depth": true,
+  "depth_samples": 4,
+  "copy_depths": [
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "rule_depths": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "rollout_samples": 3,
+  "rollout_max_tokens": 600
+ },
+ "started": 1783814991.211817,
+ "single_step": {
+  "parity": {
+   "accuracy": 0.75,
+   "logit_accuracy": 0.75,
+   "n": 60,
+   "by_difficulty": {
+    "1": {
+     "accuracy": 0.75,
+     "n": 60
+    }
+   },
+   "items": [
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "1f21435769ca8116",
+     "correct": false,
+     "difficulty": 1,
+     "logit_correct": false
+    },
+    {
+     "prompt_hash": "de7cffcc9c2f13d7",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8b7a3460b57226d5",
+     "correct": true,
+     "difficulty": 1,
+     "logit_correct": true
+    }
+   ]
+  },
+  "dyck2": {
+   "accuracy": 0.6055555555555555,
+   "logit_accuracy": null,
+   "n": 180,
+   "by_difficulty": {
+    "1": {
+     "accuracy": 0.8833333333333333,
+     "n": 60
+    },
+    "3": {
+     "accuracy": 0.55,
+     "n": 60
+    },
+    "6": {
+     "accuracy": 0.38333333333333336,
+     "n": 60
+    }
+   },
+   "items": [
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "3d7138b349382ae0",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "04b638d2497658fb",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "023c8a36797dc093",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "16d7443f9cb55c28",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "8c16aa0f18cc8335",
+     "correct": true,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "baf0aa4661e91aac",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "957caa9598e55fb5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "72fb788593a6a36c",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "28b81fff50850875",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1aac55f3419eabde",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "72fb788593a6a36c",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "f25167f6f04b21c7",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1815868165a45171",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "bb1349469f46d7a4",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "c346574c49bf514a",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "28b81fff50850875",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "0affa73525369ca7",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "72239b19707cc7a1",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "957caa9598e55fb5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "72239b19707cc7a1",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "4480f665a8b1790c",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "c6150fffd4e899d7",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "4480f665a8b1790c",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "f25167f6f04b21c7",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "4480f665a8b1790c",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "e35b64f7694f2b94",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "5747e0c7782d276d",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1aac55f3419eabde",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "bb1349469f46d7a4",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "5747e0c7782d276d",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "81dac82af0e52510",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "4480f665a8b1790c",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "0affa73525369ca7",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "4480f665a8b1790c",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "b1de0134bb7aef00",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1aac55f3419eabde",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1815868165a45171",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "90457bae947ce668",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "957caa9598e55fb5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "9d784324eea5dcd5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "9d784324eea5dcd5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "9d784324eea5dcd5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "f25167f6f04b21c7",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "4480f665a8b1790c",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "957caa9598e55fb5",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "e35b64f7694f2b94",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "5747e0c7782d276d",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "90457bae947ce668",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "90457bae947ce668",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "c346574c49bf514a",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "81dac82af0e52510",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "28b81fff50850875",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "c346574c49bf514a",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "0affa73525369ca7",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "28b81fff50850875",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "c346574c49bf514a",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "90457bae947ce668",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "c6150fffd4e899d7",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "f25167f6f04b21c7",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "823cd9718e555491",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1aac55f3419eabde",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "8497ff56a88d3cb8",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "89f4a6827323df8a",
+     "correct": true,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "1815868165a45171",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "e35b64f7694f2b94",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "0affa73525369ca7",
+     "correct": false,
+     "difficulty": 3
+    },
+    {
+     "prompt_hash": "9ec9d1c65eeaab1c",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "8a80008f2fa79190",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "4b4d7ade6c8a1c9b",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "c3dd55b25db4ebb3",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "1511793b389959e5",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "fc34639decb52a27",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "3dcb317b1ebfcdc1",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "f2db9a4e91489696",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "cf8c5ddbbf74609c",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "a2a6a2137f958cb0",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "f51fbb83910def6e",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "afc577ce3a4c996a",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "aa325e3862614aac",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "28be3038370815ab",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "2d6224f7701bb018",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "dec97f2ab885c00e",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "32d291d44db4a5dd",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "c0edf7a6ff4e537b",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "07862ddaf6f96a97",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "fc34639decb52a27",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "31c00bfe7d9303a7",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "f74e3ddc7a62e837",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "e64e3daa9302d901",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "14a7451606f5e8ed",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "22ecffb4b70b668a",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "a4fd93c9b9170d37",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "ba6bac7421d7e039",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "bd1a6dc3042850c8",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "d98daaf666857b4c",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "cea653de7f822d54",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "f51fbb83910def6e",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "1beb3682ebda7cd9",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "f54f7f5d0c74543a",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "a6f5d543705bad79",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "c45223808d2861f7",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "84c6d518a2b5fe77",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "22ecffb4b70b668a",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "c4361758d3597748",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "ca0b45612a3655c9",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "fcbb82013ed37e3e",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "bf260ba93bef0a98",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "8f6889af091c09b5",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "fe04784cbceed6d0",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "710d92f779c13877",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "dfcddd8e3eadb399",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "77f2663b9ff9958d",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "77f2663b9ff9958d",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "1bcc72561b546e08",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "389e9fe03922e284",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "afc577ce3a4c996a",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "f609901e1fae3c55",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "fe04784cbceed6d0",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "ae7771939d9e2ead",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "27e0dba027f4e6af",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "e64e3daa9302d901",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "ff42c04134ae5a9a",
+     "correct": false,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "2072ecdeb2f6ed5a",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "cdc4a3484bf71f9d",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "4632dfd0c344c116",
+     "correct": true,
+     "difficulty": 6
+    },
+    {
+     "prompt_hash": "32d291d44db4a5dd",
+     "correct": true,
+     "difficulty": 6
+    }
+   ]
+  },
+  "kv": {
+   "accuracy": 1.0,
+   "logit_accuracy": 1.0,
+   "n": 120,
+   "by_difficulty": {
+    "3": {
+     "accuracy": 1.0,
+     "n": 60
+    },
+    "6": {
+     "accuracy": 1.0,
+     "n": 60
+    }
+   },
+   "items": [
+    {
+     "prompt_hash": "4aa44f6464cef048",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "a67061fb65fa1270",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "23ca30600419a35b",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "432d29dbc1a436d0",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "b6c5a6e5f84d7040",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "940d89271a36f23b",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1346d5dda83fe444",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "9b17a3fdf72cf002",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8eae9eef254bc82b",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "63b51e03ca86c726",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "413acb70bea02b1e",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "80d4eea3bb45cdb7",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "ad8dd3d400e8355f",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "2aaf89824aa44235",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "ebe8dd1b7652a2d0",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "3fff9aebd8c0aa51",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1bdaa3c2c840ffdb",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "06803e07211086b9",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0153ccb5cd8f94b9",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "778a99c7e592c083",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "3c1549d831d10f4e",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "eb2d7b2a3baa1d38",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0fe6a507b560bb05",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f35c6b93a97b9265",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "feb6977583a9ad97",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "80afb93e561a2aa1",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "a65e7c6378627c0c",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "15febee52c6db7e4",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "44d0c7ef6d89f833",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "fca309139bd1e292",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "c8306e56989e5766",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "9e6637d757e80674",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1e53faf79db30b79",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "6a99aaa320eecd91",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "59e11497ec0b7e92",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "aa2dc762973d02a5",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "ce2df032e16c4eb6",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "93d72d6465973919",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "bf22d853dfac4f03",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "2df11c74d6350cd7",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "61d5a35abe6b4717",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "9be4b71214de93bc",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0392dc42066de12b",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "73a3444a564e44c8",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "44e93d32a990a1d9",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0853236d27a27dbf",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "03e2134591d495fb",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "89319fcae630644c",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "d55493275de55224",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "24f5617136f8f45a",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "a84e326c2e1fda73",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "fd8faa2e17d37025",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f12779d06c67e346",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f195e9090ecb3749",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "661a9368ad4843fa",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "6ad8b7bcf8a0452d",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "be246d7f78dfa91c",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "ccd70fa2532ba2b3",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0296ffe0ecf564f4",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "cde7c2bdb2fdf4b6",
+     "correct": true,
+     "difficulty": 3,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "afb6ea3cf5bb8aec",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "26449fa2a991c06b",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "b394af93699c5e20",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "5337cb4a2cccf6cf",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "9b3fdfe960e06c2f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "c6afe5c3545dc45f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f287cd1b527e5b73",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "e02d8c9f59fa9872",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "2c12e250d0c31f6f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "c3afddc997c5d4cb",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "4c8a85baab6c3d93",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "011b497403e0a133",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "98655810e7a07e8f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "c26d3f2309cf4199",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "e2789eaa8624f7f3",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "37eaaa26298e430a",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "96c833880ea5da3b",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "de7a8466afea57b5",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8d2fa04e0086200f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "2418a87db190463d",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "fc8fc0811e4e7727",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "3b3377a68229e90e",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "04596c9f5cfcae3c",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "c59a0e6db0bec301",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "d61c0253daf2695f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "004996fc8c7cb432",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "5b04b7475b9ab720",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8a5fcbcc1314eaba",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "82767ea17c414b8a",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "7a5c95cb52b0c4bc",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0091771d3c189f16",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "c4dd3e497deb6bd6",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "cfeef974aea0894b",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "43c3eda014756719",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f2f149cf3d60d8c1",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "377ccc73af5081d3",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "5c308303ab758a7d",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "1793a01787dc0943",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "b5a97c25df40f48c",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "aeb7dc391fc2edef",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "dae96c8737f1e996",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "5a9694a9cfac7be5",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "a1f6a1b239db90e8",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "a18c23143f850739",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "2200fb44ef6f44ad",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "0b301b4996448290",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "e1f3a18d4270512a",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "00ea478a99018bb1",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f0f3a807b2c1ebcc",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "d4591c5f41f1e5ce",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "88005859fd74abec",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "d45c689d8c6b1747",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "740c650d57f72a9f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "ba98fb07475fc44b",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f5eca343e5128dfd",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "2b99c339d087727e",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "d93eabc34e9e8e84",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "f020e2a3b3541b1f",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "8aceeab6d34d279c",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    },
+    {
+     "prompt_hash": "431fc8bf1f38209a",
+     "correct": true,
+     "difficulty": 6,
+     "logit_correct": true
+    }
+   ]
+  }
+ },
+ "composition": {
+  "parity": {
+   "k": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "accuracy": [
+    0.6666666666666666,
+    0.4,
+    0.6,
+    0.43333333333333335,
+    0.5,
+    0.43333333333333335
+   ],
+   "fidelity": 0.2278418513409,
+   "k_half": 0.46862654896236255,
+   "chance": 0.5,
+   "n": 180,
+   "items": [
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "691d45360a767695",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b341a2e03c9cfe1d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6ae712f9372ec947",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "9c7aea473cdb785a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9c7aea473cdb785a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c96f7c98851e03e5",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9c7aea473cdb785a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9c7aea473cdb785a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c96f7c98851e03e5",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "5b61fe8ae3346cf9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "5b61fe8ae3346cf9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9c7aea473cdb785a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c96f7c98851e03e5",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9c7aea473cdb785a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c96f7c98851e03e5",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6209e94ecd9eea18",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e4df0826846563e9",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "98faf1f07b3d358c",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "3442483ed9fea669",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "2ed997af842384e7",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "bfa4ce03f3d50639",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "15c29922b9ee7fa6",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "82fa47690d0c1809",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "87ba8524077efe3a",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "82fa47690d0c1809",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "aad1992d6d71cdde",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "aad1992d6d71cdde",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "5d5ec7bff10b71d3",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "87ba8524077efe3a",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "37fb200985a07281",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "aad1992d6d71cdde",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "76d95b391f87b38d",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "aad1992d6d71cdde",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "98faf1f07b3d358c",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "2ed997af842384e7",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "2ed997af842384e7",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "15c29922b9ee7fa6",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "37fb200985a07281",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "3442483ed9fea669",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "37fb200985a07281",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "98faf1f07b3d358c",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "37fb200985a07281",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "770e280e61e095b4",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "3442483ed9fea669",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "aad1992d6d71cdde",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "aad1992d6d71cdde",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "2ed997af842384e7",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "433fd7659bee89f5",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "fcc539a5b0852358",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9e1def9b245caf8a",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "10eff184b7309a72",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "3d1370c38a6601c2",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "99d27693c7cddb6e",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "368abda8c2d8f89c",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "812ed94171ffbd52",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "194360547ed042cf",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "bfff20ab48e0f302",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "433fd7659bee89f5",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "4eab98eb678cd459",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "06d0b5deaebc1583",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "dee9ca211a8d7d75",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "dc6233444934429f",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "06d0b5deaebc1583",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ec937f079de9694d",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "15a1ce77fb3d3920",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "b4b0af85903c6139",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "0740eb6c12dbcea4",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "99d27693c7cddb6e",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "4eab98eb678cd459",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "93dcc6b81a5b27a2",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "a1213e9a5471366a",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "8ca958a120e04114",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "06d0b5deaebc1583",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "bfff20ab48e0f302",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "368abda8c2d8f89c",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "8ca958a120e04114",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "e9359f06b8fa2f03",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "3a2122c1993598dc",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "405bc42ed3d65246",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "63ee8882fab662e3",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "1ba715511c5c33a7",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "ed5b193eb044a59c",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "abd8a565ca5c30c5",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "0ce6c3ee9c6699f0",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "508494d90a93b0e7",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "962684f1c0740332",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "2242381a8e11882b",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "69308b7a6cff82e0",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "306def56d2e91c82",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "5d1e3875e4b06cd3",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "47c1f3c91e8e6b2d",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "e6e680e9f69bf470",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "89c2f9bfb512329c",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "573fbd466728793f",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "e3d43c9b274daafc",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "be599b49352ec574",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "1cabaabdf1f960ec",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "7cc69686fd70b76f",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "9be0cbc078c4268a",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "ea98311909b062c2",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "803b267017a7b899",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "392917c621d6dc8d",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "2476e280c115103a",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "70112f06df46cf2b",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "23fac39d7683648f",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "b16506c503b26121",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "00dcfd78340ba4f6",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "d6cce75316784af4",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "187a049807836742",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "8057ead6d21a0a5c",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "0ef0d99eae1b811c",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "cb032d9090a9351f",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "fe9136d0c4bbe1c9",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "606db3483002a7cd",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "a22d3a4e1189455c",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "91c833ccacb77c09",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "6e32f32a961fe7fa",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "183a5d5e53f9b22d",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "c6d316d0d518be52",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "c38ca138d5c6713c",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "4adf9ed7d6b2b342",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "f711a9bb05a9b9e3",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "31c5cc7ddfef193f",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "707d7ad3e71e63c5",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "c5785839cfeac07f",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "cf75eb659f2e552e",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "4f747b10fe657ade",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "3ea7a79c44241ae0",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "fb55737988b41239",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "caab60567815817d",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "766a7773251fa203",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "80695b44a1ec3130",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "c8d38cb23b8dacd4",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "c9a30b8c40ff63bf",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "0f2fc646339c94ce",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "053c983a32a57b57",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "1060c3bce4f0da9e",
+     "correct": false,
+     "k": 32
+    }
+   ]
+  },
+  "dyck2": {
+   "k": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "accuracy": [
+    0.5666666666666667,
+    0.23333333333333334,
+    0.4,
+    0.1,
+    0.16666666666666666,
+    0.13333333333333333
+   ],
+   "fidelity": 0.48078143829400005,
+   "k_half": 0.9464795205842522,
+   "chance": 0.14285714285714285,
+   "n": 180,
+   "items": [
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "775c1b12a4b4b132",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a660774a849d6c5d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "ab02c3deeb1fe5fa",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a660774a849d6c5d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a004d62724e20c5f",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a660774a849d6c5d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "0bb5eadb582489af",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "8cf4c016f9aef89c",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "ab02c3deeb1fe5fa",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5351572b6069ffc1",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "0c74c7994f4c4334",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5351572b6069ffc1",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "ab02c3deeb1fe5fa",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "0c74c7994f4c4334",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5351572b6069ffc1",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "bfd67c93f25c8062",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a004d62724e20c5f",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a660774a849d6c5d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "bfd67c93f25c8062",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a660774a849d6c5d",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "80e9fff79a1e3a95",
+     "correct": false,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5351572b6069ffc1",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5351572b6069ffc1",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "ab02c3deeb1fe5fa",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5b501d9d656b79ee",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "d4e978a9d7ef7cb1",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "11cea47e225a23bf",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "bf1860db7cbb2b0f",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "63d6dc7232c77b1a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "05e606d684944e65",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "bc302910e0af9405",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9a5dc33e384f9a07",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "d1cf6e4ba646d7b7",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "b0d76b2801a1e843",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9115c375ab9ae8cc",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "2ae499a410e92a84",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "05e606d684944e65",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "5b501d9d656b79ee",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "3e73f34164c2187d",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "f29c40430db454a3",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "bf1860db7cbb2b0f",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "b0d76b2801a1e843",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "05e606d684944e65",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "63d6dc7232c77b1a",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "5b501d9d656b79ee",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "3e73f34164c2187d",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "05e606d684944e65",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c48ab070c446296c",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "d4e978a9d7ef7cb1",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "bf1860db7cbb2b0f",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "f29c40430db454a3",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "d4e978a9d7ef7cb1",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "f29c40430db454a3",
+     "correct": false,
+     "k": 2
+    },
+    {
+     "prompt_hash": "ed346ddb5cc00ff6",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "6c12867c482f2880",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "6c4a5a08f4cc62af",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "1b26bb54330d979f",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "d07d91a053d39cf8",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "7b05afd5018727a0",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "120cd308d6045747",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "43bf8e5e7080caf0",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "e7fce66c201b0d23",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "eff7de06590b536a",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "1f1e8e4b729a6ac0",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "632589807a7b5031",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "3aa031579100196f",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "13d1b68aaf9038a1",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "b903421470bedfc9",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "f2d80dcc18ed71bd",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "eff7de06590b536a",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "b77a5522c77744bc",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "1f1e8e4b729a6ac0",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "324b847d8c3e8e62",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "120cd308d6045747",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "a25d0f0a68b1e615",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "7b05afd5018727a0",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "20031596cf8dca84",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "9f9400028fff27c4",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "eff7de06590b536a",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "dd48c3835a67f3a6",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "3aa031579100196f",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "13d1b68aaf9038a1",
+     "correct": false,
+     "k": 4
+    },
+    {
+     "prompt_hash": "e7fce66c201b0d23",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "bbb44a07107868e3",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "e642f0cc2192a8d1",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9c582f2a93204d0e",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ebb218902f423961",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "c997bbdde57e2396",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "51f1a13656611d44",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "bec8d329edc8e61c",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "b7a4072aa1d69e0e",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "f40e330bc7312666",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "fb6ce94b1ac63291",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "30ea86bbc7ee7624",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "fdee8fa09231ed88",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "221f86fc131039e0",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "2c4895003fa3cab0",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "7e0b431635dda379",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ec815cc6afd4e692",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9ec87ce069391381",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "b45924576bef5055",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "00dd1592c50e7919",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "c069bb5445f68c74",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "5151b6f53db2504a",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "4e5541506d2e1387",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ad3692ee65d9db67",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "8f9bb609022d09d7",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "22cfd326b0b29cb5",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "f1b0c96e1ea8619e",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "3868ca97a37d390b",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ee05a18188b0c135",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "e443d7460e7565f2",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9d75695f20ffe059",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "e4710bb1d72ee5e0",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "aefd31c210234048",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "de965b0e3fa38684",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "7aeec6aa3d5f9415",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "890df913cf393852",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "06d3ae918df65717",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "c5dd38a91de7adc6",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "28255c6ceb690b4e",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "3422dce522ef508b",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "e0ff42daabac56e5",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "989a7deff8ef8888",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "40f83729424f842b",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "1e5cf8253f98f03e",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "ab0be6f1c7fb9104",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "0ad1552fa5e32be8",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "11cea6bc1f884072",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "8dc24631b056a411",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "b107aab5fd8ca555",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "aab102ee7fade720",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "285cfbb7df22a0d3",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "c6c5c65e0d46d05f",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "28f6006538ecce7b",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "669006e12544e91d",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "68d157d792ff087b",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "810b5faf8f1fa716",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "2d0d08ee3fdbb50a",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "d8422e94ce699f51",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "f290f8a8d034052d",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "feabf0a8e412a611",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "cc17fa8a3b77c311",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "b3bd195ec6e15917",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "569dd56d86416db5",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "57a31fc843504685",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "d43e99cd3e912a91",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "a3a73fc349aeadbd",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "284ca4fd0c93efe8",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "65cc536d6faa1683",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "ea9710fc812381a8",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "331a2f03e9975e47",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "07ee311899fd5ae9",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "8060bbf4bd576b94",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "8a2d1265bc8e22e3",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "9bd9851f3fafc56a",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "26bd053f65adb3b3",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "ef2df9e5f734b960",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "9e29d2f102ecc988",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "5582c7f74920e230",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "d137af638f08e76a",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "aa58e8c0d7b95790",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "d0af45d1691c1013",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "0f5d1ef94b2a809f",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "776a6e19f16ddb87",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "70a825b00ce3b5b9",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "1ec8cb49fb5ed06f",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "4bc725338dd3bd0e",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "30cad017a744fa9a",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "4f94bbd7f0d5d83b",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "66a82dca8990b9df",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "3af99de94da5c14d",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "b87dbc41ce5fdc80",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "95df7815e1b84e1d",
+     "correct": false,
+     "k": 32
+    }
+   ]
+  },
+  "kv": {
+   "k": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+   ],
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    0.8333333333333334,
+    0.5333333333333333,
+    0.4
+   ],
+   "fidelity": 0.96644349060496,
+   "k_half": 20.307571772624,
+   "chance": 0.1,
+   "n": 180,
+   "items": [
+    {
+     "prompt_hash": "236868cef9506c06",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "95205481870cf41e",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "27228cef7127c38f",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "bf3c729027434171",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "e78c724b3e60a308",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "81549dbe94a9851e",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "d2fac3b2bcd01504",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "daa10558ee57e646",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "612c9fff275b0075",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "03a09a1d1262d780",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "35a9c16fc8e5f860",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "e7e7cb255a5cfe3f",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "88cfce0a61ff32fb",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "585d883c96f4862f",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "5ee0487a32bcc4c4",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b269da3dfef2da3b",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "75ebd2193120bfc4",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "a5065ef9f6e7396b",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "3c18d24dd2d86313",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "1d7c18486fa60166",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "95f48e26fc97a507",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "38a64eafc201b2e6",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "0af82877fcb0ee38",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "b199f497e212d6f5",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "afabdd9704c8345e",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "31435bc7b9b2ddaa",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "ebde2397b2617840",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "6b0d31cd0f612cbc",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "1ae2d547c2a4995a",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "9fe731875ef45a19",
+     "correct": true,
+     "k": 1
+    },
+    {
+     "prompt_hash": "4a46304dc52b65c6",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "a90e6b26d88415ee",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "926648292951af01",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "f0cd2d0dc5cb4554",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "3f2e3f97629ee041",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "352f03572a4fd28d",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "b030a5eadde54870",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "fc8983581fb0d988",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "398497725766fe9c",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "14722c832c2df76b",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "973926a83aece908",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "43d11f31d63c7cc6",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "5fe8837e834e94f7",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "e1f8333ee9039f38",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "b96b2b8749453972",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "9b6f02c8a487f918",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "02a4a57a1bca7873",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "46fd5c3edf3a2cf0",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "edf2f42b8125903f",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "420a7a1d041ede28",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c40113b830d9d320",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "684cb2cbba00142b",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "ed850729708e7c8d",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "3d53873eef0deee5",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "edabefce830dc728",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "d7f0d08c56a864fa",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "b0057a41cb2b8b0d",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "c6cf38a7d446aef1",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "317899ad74206cee",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "820a209fb705a1ef",
+     "correct": true,
+     "k": 2
+    },
+    {
+     "prompt_hash": "06220fb26466687f",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "4c151ffb7b050cb5",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "86e533e491221f1b",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "9faab2923b726a32",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "1567823f7e0952b6",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "cb4ef23f1ad5efbd",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "e43782d8f195f91c",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "86f855d88368bf15",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "d2936ca943e97026",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "e0452d059d674616",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "bec3864074501001",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "b9436038462395e3",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "9c55960533b18d18",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "ce02d199af67638d",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "205eb6a57178ddeb",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "2005143b637fb38c",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "7ca44edde460d544",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "dde93bcbf88efc1f",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "072c9c562e1fbeb2",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "46bcd4d3db263224",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "a396b643428efa54",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "6a9f4ec0aaaf9d67",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "99d06b376c3f05ac",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "b37b27e9687811a9",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "f52d2f93dcd26e79",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "f72c927a2768c3cd",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "e227c4636e37ba31",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "1a9c49389e195c60",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "79a3ec56f299e125",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "95ed9b857f52c97b",
+     "correct": true,
+     "k": 4
+    },
+    {
+     "prompt_hash": "6813e876c60c9310",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "3ebec4d52c7c4a12",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "a033079fc28fec34",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "a1862237f957ee6c",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "146d42de22b019d9",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "48bdb66ca3de02cf",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "acfc42867aae8835",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "3c89bf482f953306",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "c553e63825ffc8a7",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "56d6bd05da2156b7",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9decd155955f6d7a",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "c531c0989cb4f558",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "a1ed2cde0a9e11d3",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "e5346b34c2907695",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "a90d95eed98c51e4",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ef511c1362e1997d",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "88885c5167c985dd",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "4c038b44ff90d12f",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "ddffd25ea7520eb1",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "8e4c2375853c557a",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "1c881dda07637f43",
+     "correct": false,
+     "k": 8
+    },
+    {
+     "prompt_hash": "b81d5eb3d6a89212",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "b02e5f78ab153244",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9e46738d5ec45dfe",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "fd33b439a7b9fcf5",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "fb1e93088b6962f3",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "abab4a10df5256c0",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "9fd7d19c2556af1d",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "a801e9b8c50a2de9",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "4c3bccacc713783a",
+     "correct": true,
+     "k": 8
+    },
+    {
+     "prompt_hash": "7f64d0abe4de4520",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "2191b36f71bb1a9c",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "1bd3f05127c33b85",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "5af52f449a4a2b16",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "fa88960123ca40a9",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "afb08b251146b39f",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "79b45e32f53436ab",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "fdc05c4660e15756",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "2c82adece8aa3e04",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "657253678ef69803",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "b8fd8fdfa8c721f8",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "61dff02baeb0a572",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "1e6c828b8825d9c2",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "2f10d8ff4335f469",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "56caa51c1b551913",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "7cd526513b761458",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "1834c7698e27c4dc",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "0aaabe5687f999ac",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "a732a050a4be238e",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "5971f33745ec7e57",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "fe3e653cdc99a911",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "54b4a0f346016fd2",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "f3ee1b01efc8434a",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "a970ee9d56ba930f",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "c30e1020bdcafadf",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "367e4336676bd8bb",
+     "correct": true,
+     "k": 16
+    },
+    {
+     "prompt_hash": "211a4e033b102a5f",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "a34dd5261b3eb9fa",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "5a73605ac78e9ee2",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "9271fcecfee5f11d",
+     "correct": false,
+     "k": 16
+    },
+    {
+     "prompt_hash": "d03bce0f99eff22d",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "257748b87e5c435c",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "e8b23b980fa3ef0d",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "ec37fc3dafed6f99",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "1fa256e868c03d62",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "ae6fa9e3dd58b9a2",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "d9ad64782a5534d5",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "e219f74d3a5c4fbc",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "5cdb24454e8cbabc",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "a9690343bc7b1690",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "ebe55664a9025e62",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "b453828bb1ac6050",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "37e5eeb72dea947f",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "552c1b330f96c6e6",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "5b45ab200ce5e612",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "fb0d785f79101331",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "9a78fcb77b83084a",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "1cc7b09b77bc24ff",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "8c764d558814ed18",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "d836e809ea595d79",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "3e7084845e1968c7",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "24e6d2fd8c976ae0",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "d57af42af2103fb3",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "0c4099d3c8667a69",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "6c1730e0c165b9c0",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "1d3f8a5288d5b2e9",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "47fefedd1799003b",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "c915d58bfd18fb78",
+     "correct": false,
+     "k": 32
+    },
+    {
+     "prompt_hash": "5c7031b2792fac5e",
+     "correct": true,
+     "k": 32
+    },
+    {
+     "prompt_hash": "57664db831a0c2f5",
+     "correct": true,
+     "k": 32
+    }
+   ]
+  }
+ },
+ "effective_depth": {
+  "copy": {
+   "depths": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+   ],
+   "scores": [
+    1.0,
+    0.9999999105930488,
+    1.0,
+    1.0,
+    0.9999999850988397,
+    1.0,
+    1.0,
+    0.9999999850988397
+   ],
+   "w_eff": 4096
+  },
+  "parity": {
+   "depths": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "scores": [
+    -0.033471988958112375,
+    -0.0535119253828765,
+    0.020863087662370355,
+    -0.060403843613868725,
+    -0.0884088926792064,
+    0.004724395540991615,
+    -0.07666884075405703
+   ],
+   "w_eff": 0
+  },
+  "dyck2": {
+   "depths": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "scores": [
+    0.45626435161318885,
+    0.5003071086296089,
+    0.31789026648242125,
+    -0.02243059609933118,
+    0.49846180427772724,
+    -0.3093649817822803,
+    0.1345048118795627
+   ],
+   "w_eff": 16
+  },
+  "ratio": {
+   "parity": null,
+   "dyck2": 256.0
+  }
+ },
+ "rollout": {
+  "parity": {
+   "n_samples": 3,
+   "compliance": 1.0,
+   "total_chars": 1800,
+   "violations": 121,
+   "violation_rate": 0.06722222222222222,
+   "median_clean_prefix": 600.0,
+   "samples": [
+    {
+     "seed": 0,
+     "compliant": true,
+     "chars": 600,
+     "violations": 0,
+     "clean_prefix": 600,
+     "generation": "111101111111111110011001101100111101111110111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "seed": 1,
+     "compliant": true,
+     "chars": 600,
+     "violations": 0,
+     "clean_prefix": 600,
+     "generation": "000110111101100000110011110111101101111011110110111101111011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011000011011"
+    },
+    {
+     "seed": 2,
+     "compliant": true,
+     "chars": 600,
+     "violations": 121,
+     "clean_prefix": 0,
+     "generation": "000111100000011110011111111110110111100011001101001111000000111100111111111101101111000110011010011110000001111001111111111011011110001100110100111100000011110011111111110110111100011001101001111000000111100111111111101101111000110011010011110000001111001111111111011011110001100110100111100000011110011111111110110111100011001101001111000000111100111111111101101111000110011010011110000001111001111111111011011110001100110100111100000011110011111111110110111100011001101001111000000111100111111111101101111000110011010011110000001111001111111111011011110001100110100111100000011110011111111110110111"
+    }
+   ],
+   "config": {
+    "samples": 3,
+    "max_tokens": 600,
+    "temperature": 0.7,
+    "prefix_chars": 48,
+    "min_chars": 20
+   }
+  },
+  "dyck2": {
+   "n_samples": 3,
+   "compliance": 1.0,
+   "total_chars": 1598,
+   "violations": 17,
+   "violation_rate": 0.010638297872340425,
+   "median_clean_prefix": 187.0,
+   "samples": [
+    {
+     "seed": 0,
+     "compliant": true,
+     "chars": 1202,
+     "violations": 0,
+     "clean_prefix": 1202,
+     "generation": "[[[[]]([]())]]([()()[[][][]][[]()()]])()[[[]()[[[]]()]()][][[[[]]]]()[[[]]()[][[[]]]][[[[[]]]]()[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[[[]]]][][[[[]]()[]]][][[["
+    },
+    {
+     "seed": 1,
+     "compliant": true,
+     "chars": 187,
+     "violations": 0,
+     "clean_prefix": 187,
+     "generation": "()[](()((()[(([][()][]()[]()))[[()[[][]()()[]()(()[])[()[]()[()[]()(()[])[()[]()[()[]()(()[])[()[]()[()[]()(()[])[()[]()[()[]()(()[])[()[]()[()[]()(()[])[()[]()[()[]()(()[])[()[]()[()[]()"
+    },
+    {
+     "seed": 2,
+     "compliant": true,
+     "chars": 209,
+     "violations": 17,
+     "clean_prefix": 64,
+     "generation": "(())[][](())[][[[]]][([]([])[((()[()([][]()()()((()))[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])[[]]()[])"
+    }
+   ],
+   "config": {
+    "samples": 3,
+    "max_tokens": 600,
+    "temperature": 0.7,
+    "prefix_chars": 48,
+    "min_chars": 20
+   }
+  },
+  "kv": {
+   "skipped": "task defines no rollout"
+  }
+ },
+ "errors": {}
+}

@@ -66,11 +66,15 @@ def test_injected_illegal_char_adds_exactly_one(task, inject):
     cases = inject(syms, state)
     assert cases, "sampled string admits no injection sites"
     for pos, bad in cases:
-        corrupted = text[:pos] + bad + text[pos:]
+        # Truncate at the injection: the bad char itself must cost exactly 1.
+        # (The suffix is not re-checked — parity recovers by count-and-reset,
+        # which re-phases the run, so ORIGINAL suffix chars may disagree with
+        # the reset state; that is recovery, not a scoring error. The
+        # no-cascade property lives in test_audit_regressions.)
+        corrupted = text[:pos] + bad
         viol, checked, out = task.verify(corrupted, state)
         assert viol == 1, (pos, bad)
-        assert checked == len(syms) + 1
-        assert out == end                    # dropped char leaves state intact
+        assert checked == pos + 1
 
 def test_kv_injected_illegal_token_adds_exactly_one():
     rng = random.Random(5)
@@ -154,8 +158,9 @@ def test_verify_skips_prose_preamble_with_embedded_alphabet_chars():
     assert DYCK.verify("Sure (here you go:\n[]()", ()) == (0, 4, ())
 
 def test_verify_counts_real_violations_after_prose_preamble():
-    # the '0' at odd parity is a genuine violation and must still be charged
-    assert PARITY.verify("Here are 200 more characters:\n01", 1) == (1, 2, 0)
+    # the '0' at odd parity is a genuine violation and must still be charged;
+    # count-and-reset makes the following '1' open a fresh (odd) run
+    assert PARITY.verify("Here are 200 more characters:\n01", 1) == (1, 2, 1)
     assert DYCK.verify("Sure (as requested):\n)]", ("[",)) == (1, 2, ())
 
 def test_verify_empty_and_noncompliant_text():

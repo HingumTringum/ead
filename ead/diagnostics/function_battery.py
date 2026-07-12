@@ -87,8 +87,11 @@ def _generation_records(backend, items, extra_keys=(), max_tokens=GEN_MAX_TOKENS
     for it in items:
         text = backend.generate(it.prompt, max_tokens=max_tokens,
                                 temperature=0.0, seed=0)
+        got, want = normalize_answer(text), it.answer
+        if it.meta.get("strip_spaces"):     # formatting must not cost points
+            got, want = got.replace(" ", ""), want.replace(" ", "")
         rec = {"prompt_hash": _prompt_hash(it.prompt),
-               "correct": bool(normalize_answer(text) == it.answer)}
+               "correct": bool(got == want)}
         for key in extra_keys:
             rec[key] = it.meta.get(key)
         records.append(rec)

@@ -30,6 +30,10 @@ def main(argv=None):
     ap.add_argument("--out", default="results", help="output directory for results JSON")
     ap.add_argument("--smoke", action="store_true",
                     help="minimal budgets for a fast end-to-end check")
+    ap.add_argument("--only", nargs="*", default=None,
+                    help="re-run only these sections (single_step composition "
+                         "effective_depth rollout) and merge into existing "
+                         "results files")
     args = ap.parse_args(argv)
 
     specs = discover_models()
@@ -50,7 +54,8 @@ def main(argv=None):
         print(f"=== {spec.name} ({spec.backend_type}, params={spec.params_b}, "
               f"tier={spec.tier}{', smoke' if args.smoke else ''}) ===")
         try:
-            run_model(spec, tasks, out_dir=args.out, smoke=args.smoke)
+            run_model(spec, tasks, out_dir=args.out, smoke=args.smoke,
+                      only=args.only)
         except Exception:              # backend construction failure etc. —
             # keep the full evidence (run_model has already recorded the
             # traceback in the model's results JSON) and move on.

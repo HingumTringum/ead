@@ -340,8 +340,8 @@ def test_run_battery_filters_and_runs(monkeypatch, tmp_path):
     monkeypatch.setattr(run_battery, "build_tasks",
                         lambda names=None: [StubTask()])
     monkeypatch.setattr(run_battery, "run_model",
-                        lambda spec, tasks, out_dir, smoke: ran.append(
-                            (spec.name, out_dir, smoke)))
+                        lambda spec, tasks, out_dir, smoke, only=None:
+                        ran.append((spec.name, out_dir, smoke)))
     rc = run_battery.main(["--models", "tiny", "--out", str(tmp_path), "--smoke"])
     assert rc == 0
     assert ran == [("stub/tiny-0.5b", str(tmp_path), True)]
@@ -355,7 +355,7 @@ def test_run_battery_keeps_traceback_and_continues_on_failure(monkeypatch,
              ModelSpec("stub/ok-0.5b", "mlx", 0.5, "small")]
     ran = []
 
-    def fake_run_model(spec, tasks, out_dir, smoke):
+    def fake_run_model(spec, tasks, out_dir, smoke, only=None):
         if "broken" in spec.name:
             raise OSError("corrupt cache snapshot")
         ran.append(spec.name)
