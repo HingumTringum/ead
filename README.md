@@ -1,138 +1,132 @@
-# ead — Embedded-Agent Diagnostics
+# ead — measuring the functions behind long-horizon abilities
 
-A small library answering two questions practitioners actually ask, with theory-derived
-expectations, runnable code, and observed-vs-expected plots. Demonstrated on a tiny
-model; every interface is designed to wrap any causal LM.
+Most benchmarks report *whether* a model passes a task. `ead` measures the
+**specific state-update function** a task depends on — does the model contain
+it, how reliably can it execute it, how many times can it compose it, how far
+back in the context it actually works, and whether it survives free
+generation. Five numbers per (model, task) that separate four failure modes a
+flat benchmark score can't distinguish:
 
-```
-pip install torch numpy matplotlib   # CPU is fine for the demo
-python demo.py                       # trains a 4-size model family, runs both
-                                     # diagnostics, writes figures + verdicts
-```
-
----
-
-## Diagnostic 1 — Is the model memorizing or modeling? (`ScalingShapeDiagnostic`)
-
-**The question.** Loss is going down as we scale. Is the model learning the structure
-of the data, or compressing a lookup table of it? The answer decides whether further
-scale keeps paying.
-
-**The formula.** Let `beta` be the data's *memory tail*: the probability that a length-m
-context fails to determine the predictive state decays as `2^(-beta*m)`. Then the
-optimal order-m table has excess loss `Theta(2^(-beta*m))`, i.e. on the parameter axis
-
-```
-eps_table(N) = c * N^(-beta / log2 |V|)        (the TABLE LAW)
-```
-
-**The expectation.** A memorizing family rides this power law forever; a modeling
-(state-expressing) family is *worse* than same-size tables below a capacity threshold,
-then crosses below the envelope and saturates at an estimation floor **no table of any
-size reaches**. `beta` is *measured* from an n-gram ladder on your data, not assumed,
-so the envelope is a prediction with no free shape parameters.
-
-**Run.**
-```python
-from ead import EvenProcess, train_transformer
-from ead.diagnostics import ScalingShapeDiagnostic
-proc = EvenProcess()                              # or your process / data slice
-diag = ScalingShapeDiagnostic(proc)
-models = [train_transformer(d, diag.train) for d in (2, 4, 8, 16)]
-result = diag.run(models)                         # beta, envelope, curve, verdicts
-```
-
-**Read the output** (`fig_scaling_shape.png`): the red dashed line is what a memorizer
-*should* trace; the blue line is what your family *was*. Three outcomes:
-
-| Observed | Meaning | Decision |
+| the ability is capped because… | signature | remedy |
 |---|---|---|
-| parallel to envelope | tabulating: structure not modeled | scale buys forecastable log-linear gains only |
-| above envelope, all sizes | below threshold or undertrained | check optimization before buying capacity |
-| crosses below, flattens | hosting; floor reached | stop scaling parameters on this slice |
+| the update rule isn't in the model | single-step execution fails even with the state given | train / scale |
+| the rule is there but composes badly | single-step passes, accuracy decays fast with k updates | train for iteration |
+| the rule only reaches part of the context | composition fine, effective depth ≪ context length | more context, or externalize state |
+| nothing left to learn on this task | all curves flat at ceiling | stop spending here |
 
-Demo calibration: measured `beta = 0.495` against the process's exact value `0.5`. The
-demo family (deliberately trained for only 6 epochs) sits *above* the envelope at all
-sizes: the diagnostic correctly flags an optimization-limited family rather than a
-capacity-limited one, which is precisely the confusion it exists to resolve.
+Same flat score, four different next actions.
 
----
+## The four measurements
 
-## Diagnostic 2 — Do we need an architectural change? (`TypeTestDiagnostic`)
+1. **Single-step execution** — the state is given explicitly in the prompt;
+   the model applies the update rule once. Item classes are answer-balanced so
+   a majority-class guesser scores exactly the chance floor.
+2. **Composition fidelity** — initial state + k updates, answer only the final
+   state (no intermediate steps). Per-step fidelity `f` is fitted from the
+   accuracy-vs-k curve, plus `k_half`, the horizon at which accuracy falls
+   halfway to chance.
+3. **Effective depth** — logit-read probes for how far back the model's
+   next-token distribution actually tracks task state, with a copy/retrieval
+   probe as the control. The gap between retrieval reach and rule reach is
+   usually the headline number.
+4. **Rollout violation rate** — the model free-generates under the task's hard
+   constraint; a mechanical verifier counts violations per generated character
+   and the median clean-run length. This is the number that does not saturate
+   with scale for fixed-context models.
 
-**The question.** A capability keeps failing. Will more parameters fix it, or is the
-failure architectural?
+## Tasks
 
-**The formula.** A fixed-context model's next-token law is a function of its last W
-tokens (it is *window-addressed*). For any hard constraint of the data resolved only
-beyond the window, the per-generated-token violation rate is bounded below for **every**
-parameter count:
+Each task bundles a ground-truth machine (used to generate items and verify
+rollouts — never an LLM judge) with careful prompt renderings:
 
+| task | update rule | rule class |
+|---|---|---|
+| `parity` | 1-bit flip (runs of 1s must have even length) | finite-state |
+| `dyck2`  | stack push/pop over `( ) [ ]` | stack |
+| `kv`     | key-value overwrite (entity consistency) | key-value |
+
+## Quickstart
+
+```bash
+pip install -e ".[mlx,plots,dev]"     # macOS/Apple Silicon; ollama needs no extra
+python -m pytest tests/ -q            # 122 tests, no model loads, ~1s
+python run_battery.py                 # discovers local mlx + ollama models, runs all
+python run_battery.py --models 7B --tasks parity dyck2
+python run_battery.py --smoke         # ~2 min end-to-end sanity check
+python report.py                      # results/*.json -> FINDINGS.md + figures/
 ```
-rate(N, W)  >=  floor(W)  ~  c * 2^(-beta * W)
-```
 
-A system carrying the generating state (recurrence, scratchpad, explicit state) has
-rate -> 0. "Violation" means any automatically checkable hard constraint: bracket
-balance, JSON validity, tag nesting, chess legality, closed quotations, stable entity
-attributes over long text. The library's contract is just `verifier(tokens) -> positions`.
+Results land in `results/<model>.json` (one file per model, rewritten
+atomically after every diagnostic, so a crashed run keeps its evidence). Each
+diagnostic also stores item-level audit records and raw rollout generations so
+every aggregate number can be recomputed from the file.
 
-**The expectation.** Plotted against N at fixed W, the rate falls and then saturates at
-`floor(W)`; only changing W moves it, only carrying state removes it. The diagnostic
-also inverts the rate into the model's **implied resolved depth** `m* = log2(c/rate)/beta`,
-the number of context tokens it actually uses for this constraint.
+## Using your own model
 
-**Run.**
-```python
-from ead.diagnostics import TypeTestDiagnostic
-diag = TypeTestDiagnostic(proc, w=16)
-result = diag.run(models)
-print(result['verdict'])
-```
-
-**Read the output** (`fig_type_test.png`): blue is your family; the red dashed line is
-the floor a window-addressed system cannot cross; the green dotted line is where a
-state-carrying system sits. Demo verdict, verbatim:
-
-> WINDOW-ADDRESSED. Largest model violates at 6.1e-02/token, i.e. it resolves only
-> ~2.3 of its 16 context tokens; even fully resolved, the floor is 5.4e-04/token and no
-> parameter count reaches zero. Scaling cannot remove this failure mode: buy context
-> (moves the floor) or carried state / scratchpad (removes it).
-
-The state-machine baseline (3 parameters) produced zero violations: the gap between the
-red and green lines *is* the type distinction, measured.
-
----
-
-## Using your own model and data
-
-A model is anything with `next_dist(ctx_batch) -> (B, vocab) probs` and `n_params`.
-A HuggingFace causal LM adapter:
+Anything satisfying the backend contract works:
 
 ```python
-class HFAdapter:
-    def __init__(self, model, tok): self.m, self.tok = model.eval(), tok
-    @torch.no_grad()
-    def next_dist(self, ctx):
-        out = self.m(torch.as_tensor(ctx)).logits[:, -1, :]
-        return out.softmax(-1).cpu().numpy()
-    @property
-    def n_params(self): return sum(p.numel() for p in self.m.parameters())
+class Backend:
+    supports_logits: bool
+    def generate(self, prompt, max_tokens=64, temperature=0.0, seed=0) -> str
+    def next_token_probs(self, prompt, candidates) -> np.ndarray  # logit backends only
+    def count_tokens(self, s) -> int
+    def close(self): ...
 ```
 
-A process is anything with `sample(n, seed)`, `vocab_size`, `entropy_rate` (a strong
-reference model's loss serves as the entropy-rate proxy on natural data), and
-`verifier(tokens)`. For natural corpora, define the slice (e.g. Python files), the
-verifier (e.g. bracket balance), and measure `beta` from the n-gram ladder on the slice;
-everything downstream is unchanged.
+`MLXBackend` (Apple Silicon, full battery including effective depth) and
+`OllamaBackend` (any local ollama model; generation-scored battery + rollout,
+depth skipped without logit access) ship in `ead/backends.py`. A HuggingFace
+adapter is ~15 lines against the same contract.
 
-## Roadmap (interfaces reserved, implementations welcome)
+## Adding a task
 
-- `ProbeFloorDiagnostic`: probe-accuracy floor `1 - 2ln2*eps/gamma^2` plus the
-  injected-null negative control for probe-pipeline QA.
-- `GaugeFuzz`: apply random exact weight symmetries and re-run an interpretability
-  pipeline; flag non-invariant outputs as frame artifacts.
-- `HolonomyAudit`: compose alignment maps around loops of fine-tunes; non-identity
-  composition certifies that no single merged model is consistent with the set.
-- `DriftDecomposer`: periodic + secular decomposition of deployment loss; expiry-curve
-  exponent fit; retraining calendar.
+Subclass `Task` in your own module: define the machine (`init_state`,
+`update`, `random_symbol`), the text renderings (`single_step_item`,
+`composition_item`, `rollout_prompt`), the verifier (`verify`, count-and-reset
+semantics), and `chance_level`. The runner and report pick it up unchanged;
+`depth_probe()` optionally contributes a logit probe. Prompt-writing rules
+that the shipped tasks follow (learned the hard way — each was a measured bug):
+
+- always end with an explicit **question sentence**; without one, models echo
+  the stated current state and score below chance,
+- balance answer classes exactly to `chance_level`,
+- never let formatting cost points (stack answers are scored space-insensitively).
+
+## Scoring notes
+
+- Battery scoring is greedy generation + exact match after normalization
+  (`<think>…</think>` blocks stripped, first non-empty line, quotes/backticks
+  removed). Logit-argmax accuracy is recorded alongside where available.
+- Rollout verifiers are count-and-continue: one illegal character costs one
+  violation and the machine resynchronizes, so a single early slip cannot
+  cascade into a saturated rate. Prose preambles are excluded by a
+  majority-alphabet line filter; models that refuse to emit constrained text
+  are reported as non-compliant rather than penalized.
+- Item generation is pure and deterministic (seeded); scoring is the only
+  stage that touches a model. Every diagnostic is unit-tested against scripted
+  oracles with known accuracy.
+
+## Toy-process diagnostics (theory calibration)
+
+`ead/diagnostics/` also contains the original small-model diagnostics that
+calibrate the measurements against a process whose structure is exactly known
+(the even process, entropy rate 2/3, memory-tail exponent 1/2):
+
+- `ScalingShapeDiagnostic` — is a model family memorizing or modeling? Loss
+  vs parameters against the measured n-gram table envelope: memorizers ride
+  the table power law; modelers cross below it and flatten at a floor no table
+  reaches.
+- `TypeTestDiagnostic` — will scale fix a failing constraint? Violation rate
+  vs parameters against the fixed-context floor `~2^(-beta*W)`; only more
+  context moves the floor, only carried state removes it.
+- `WindowSpectrumDiagnostic` — retrieval reach vs computational reach on any
+  chat model (the ancestor of the effective-depth measurement).
+
+`python demo.py` (needs `.[toy]`) trains a four-size transformer family and
+reproduces the observed-vs-expected figures. Measured calibration on the toy
+process: memory-tail exponent 0.495 vs the exact 0.5.
+
+## License
+
+MIT.

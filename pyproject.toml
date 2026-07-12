@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ead"
+version = "0.2.0"
+description = "Measure the state-update functions behind long-horizon model abilities: single-step execution, composition fidelity, effective depth, and rollout violation rate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+mlx = ["mlx-lm>=0.31"]
+plots = ["matplotlib>=3.7"]
+toy = ["torch>=2.0", "matplotlib>=3.7"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["ead", "ead.diagnostics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

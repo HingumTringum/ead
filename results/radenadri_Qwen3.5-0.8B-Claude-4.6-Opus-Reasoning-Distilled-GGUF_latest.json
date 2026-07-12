@@ -1,0 +1,361 @@
+{
+ "model": "radenadri/Qwen3.5-0.8B-Claude-4.6-Opus-Reasoning-Distilled-GGUF:latest",
+ "backend": "ollama",
+ "params_b": 0.8,
+ "tier": "small",
+ "config": {
+  "single_step_n": 60,
+  "composition_k": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "composition_n": 30,
+  "depth": true,
+  "depth_samples": 6,
+  "copy_depths": [
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096
+  ],
+  "rule_depths": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "rollout_samples": 3,
+  "rollout_max_tokens": 600
+ },
+ "started": 1783824848.2478652,
+ "single_step": {
+  "parity": {
+   "accuracy": 0.0,
+   "logit_accuracy": null,
+   "n": 60,
+   "by_difficulty": {
+    "1": {
+     "accuracy": 0.0,
+     "n": 60
+    }
+   },
+   "items": [
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "7d9e554ae7e1205e",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "5891400d047ca2cb",
+     "correct": false,
+     "difficulty": 1
+    },
+    {
+     "prompt_hash": "31152392eb6e0d16",
+     "correct": false,
+     "difficulty": 1
+    }
+   ]
+  }
+ },
+ "composition": {},
+ "effective_depth": {},
+ "rollout": {},
+ "errors": {}
+}
