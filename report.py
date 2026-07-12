@@ -81,17 +81,30 @@ def depth_curve(res, probe):
     ds, ss = _get(e, "depths", "d"), _get(e, "scores", "score")
     return (list(ds), list(ss)) if ds and ss and len(ds) == len(ss) else None
 
+def _repetition(text, n=4):
+    """1 - distinct/total n-grams over the constrained characters: 0 = fully
+    varied, ~1 = a degenerate loop. A model emitting '()()()...' forever is
+    legal at every step (zero violations) while tracking no state — the rate
+    alone rewards that, so it is reported with this alongside."""
+    grams = [text[i:i + n] for i in range(len(text) - n + 1)]
+    return 1 - len(set(grams)) / len(grams) if grams else None
+
 def rollout_stats(res, task):
     e = _entry(res, "rollout", task)
     if e is None:
         return None
+    reps = [r for r in (_repetition("".join(ch for ch in s.get("generation", "")
+                                            if ch in "01()[]"))
+                        for s in e.get("samples", []) if s.get("compliant", True))
+            if r is not None]
     # real RolloutDiagnostic keys first; older/alternate spellings as fallbacks
     return {"rate": _get(e, "violation_rate", "rate_per_char", "rate"),
             "clean": _get(e, "median_clean_prefix", "median_clean_length",
                           "median_clean_run", "clean_median"),
             "compliance": _get(e, "compliance", "compliance_fraction"),
             "violations": _get(e, "violations"),
-            "chars": _get(e, "total_chars", "chars_checked", "chars")}
+            "chars": _get(e, "total_chars", "chars_checked", "chars"),
+            "repetition": max(reps) if reps else None}
 
 def short_name(res):
     return res.get("model", "?").split("/")[-1]
@@ -301,14 +314,18 @@ def build_findings(results, fig_dir, made):
           "Free generation at temperature 0.7 under the task's hard constraint: "
           "violations per generated character, median clean run before the first "
           "violation, and the fraction of samples that produced enough "
-          "constrained text to score (compliance).", ""]
+          "constrained text to score (compliance). rep is a degeneracy check "
+          "(1 − distinct/total 4-grams, worst sample): a low violation rate "
+          "with rep near 1 is a legal-but-degenerate loop such as '()()()…', "
+          "which tracks no state — read those rates as vacuous, not skilled.", ""]
     roll_rows = []
     for r in results:
         row = [short_name(r)]
         for t in ("parity", "dyck2"):
             st = rollout_stats(r, t)
             row.append(f"{_fmt(st['rate'], '.4f')}/char, clean={_fmt(st['clean'], '.0f')}, "
-                       f"compl={_fmt(st['compliance'])}" if st else "—")
+                       f"compl={_fmt(st['compliance'])}, rep={_fmt(st['repetition'])}"
+                       if st else "—")
         roll_rows.append(row)
     L.append(_table(["model", "parity", "dyck2"], roll_rows))
     if made.get("rollout"):
